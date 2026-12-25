@@ -1,15 +1,21 @@
-# DeepSeek Harness Skills · 动画十二法则 & Blender Cycles 预检
+# DeepSeek Skills · 把想法做成成品的中文技能包
 
-两个为 DeepSeek Harness（DSH）编写的可复用 skill：一个把“动起来好看”拆成可执行的动作设计与 AI 视频提示词；一个把 Blender / Cycles 从“能出片”变成“先验证、再确认、后可回退”的正式渲染流程。
+四个给 DeepSeek Harness（DSH）用的中文 skill；也适用于任何支持 `SKILL.md` 的 Agent 工具。它们按任务独立加载，不互相依赖。
 
-全部是中文 Markdown，无外部依赖。文件按需读取，适合直接安装或二次修改。
+> 2026-12-25 更新：新增 **艺术风格导演** 与 **需求编译器**；原有 **动画十二法则**、**Blender Cycles 预检** 保留。
 
-## 仓库里有两个 skill
+## 30 秒选对
 
-| Skill | 一句话功能 | 典型使用场景 |
+| 我现在想…… | 用哪个 | 它给我什么 |
 |---|---|---|
-| [`animation-12-principles`](animation-12-principles/SKILL.md) | 动画十二法则底座的**动作导演 & AI 视频提示词工程师**：把一句话画面变成动作链、时间轴、可直接复制的提示词和分级验收。 | AI 视频、角色动画、分镜、书籍口播 B-roll、MV、调酒/产品慢动作；动作僵硬、没有重量、生成翻车要修。 |
-| [`blender-cycles-preflight`](blender-cycles-preflight/SKILL.md) | Blender / Cycles 的**渲染预检与确认闸门**：建模时轻量，正式出图/出片前才完整审计、实测 A/B、配通道与可回退合成，等你确认再渲。 | 准备在 Blender 出最终静帧或动画；想先知道怎么降噪、采样、管色彩和通道，避免盲目渲染烧时间。 |
+| 让视频里的动作更真实、更有重量，或修一张“飘着”的镜头 | [`animation-12-principles`](animation-12-principles/SKILL.md) | 动作链、时间轴、可直接复制的提示词、负面约束、P0 验收 |
+| 用 Blender / Cycles 正式出图或出片，但怕盲目渲染烧时间 | [`blender-cycles-preflight`](blender-cycles-preflight/SKILL.md) | 两档流程、优化前后 A/B、通道与可回退合成、耗时/存储估算；你确认才渲 |
+| 有画面、产品、文案或照片的想法，但不知道叫什么风格 | [`art-style-director`](art-style-director/SKILL.md) | 主推风格 + 备选 + 可直接用的英文生图提示词 + 参考图与验收 |
+| 话没说完、满嘴口语，怕 AI 理解偏、反复追问 | [`intent-compiler`](intent-compiler/SKILL.md) | 内部先理清真实目的与硬约束；能直接办就直接办，最多问 1–2 个关键问题 |
+
+**四个 skill 都是独立文件夹，可以只装一个。**
+
+![style](https://img.shields.io/badge/skills-4-2563eb) ![语言](https://img.shields.io/badge/中文-SKILL.md-0f766e) ![格式](https://img.shields.io/badge/格式-Markdown%20%2B%20参考图-475569)
 
 ---
 
@@ -126,6 +132,108 @@
 
 ---
 
+## 3. art-style-director · 艺术风格导演
+
+### 它做什么
+
+把一句“我想要这种感觉”变成选得对、说得清、能直接出图的风格方案。它不是 115 种流派的百科全书，而是一个先能用起来的**风格选型主库**：
+
+- **25 张风格卡**：每张有 5–7 条可观察的视觉指纹、2 个易混风格边界、英文生图提示词核心和验收点。
+- **50 张开放许可参考图**：每张卡 2 张，全部重新选自 The Met、Cleveland Museum of Art 的 CC0 馆藏（36 张）与 Pexels（14 张）；逐张来源和许可见 `references/sources.md`。
+- **五类视觉方向**：绘画经典、现代绘画、非西方与早期图像传统、设计与建筑、当代视觉。
+
+默认输出：**主推风格 → 备选 → 可直接用的英文提示词 → 负面约束 → 2–3 个验收点**。如果用户指定的风格与用途冲突，会先说明，再给更匹配的替代。
+
+### 25 个风格
+
+- **绘画经典**：巴洛克、洛可可、浪漫主义、现实主义、印象派、后印象派
+- **现代绘画**：表现主义、立体主义
+- **非西方与早期图像传统**：浮世绘、拜占庭、中国山水、印度细密画、伊斯兰几何纹样、古埃及墓室壁画、古希腊红绘陶器
+- **设计与建筑**：新艺术运动、装饰艺术、包豪斯、哥特建筑、粗野主义建筑、参数化建筑
+- **当代视觉**：赛博朋克、蒸汽波、Y2K、蒸汽朋克
+
+### 核心设计
+
+- 先读 `style-index.md`，只打开主推和备选两张卡，**不把 25 张卡一次性塞给模型**。
+- 风格不绑定画家：画家和名作只作例子；v0.1 不单列画家卡或技法卡。
+- 只借视觉语言：不照搬参考图的构图、角色、签名、商标；不在世艺术家/品牌/受保护角色的直接模仿，会改写成可观察的视觉特征。
+- 不是艺术史数据库：不用于作者考证、真伪鉴定或投资判断。
+- 来源透明：所有图的馆藏编号、作品名、作者/机构和许可都列在卡片与来源表中。
+
+### 文件导航
+
+| 文件 | 什么时候读 |
+|---|---|
+| [`SKILL.md`](art-style-director/SKILL.md) | 入口：来意判断、读取规则、输出契约。 |
+| [`README.md`](art-style-director/README.md) | 使用说明、25 个风格清单、来源与边界。 |
+| [`references/style-index.md`](art-style-director/references/style-index.md) | 先读这个：25 个风格速查 + 路由。 |
+| [`references/style-cards/`](art-style-director/references/style-cards) | 确定主推/备选后，只读对应卡片。 |
+| [`references/prompt-playbook.md`](art-style-director/references/prompt-playbook.md) | 混搭、改图、提示词和验收时才读。 |
+| [`references/sources.md`](art-style-director/references/sources.md) | 50 张参考图的来源、馆藏链接与许可。 |
+| [`references/QA.md`](art-style-director/references/QA.md) | v0.1 验收记录、3 个盲测和已知限制。 |
+
+### 直接这样说
+
+```text
+用 art-style-director：我在做读书口播，讲《月亮与六便士》，想要一张竖屏封面——一个穿深色外套的中年男人，雨后的巴黎街头，抬头看月亮，孤独、体面，不要太花。
+```
+
+```text
+我想做一款高端婴儿润肤霜，但想要干净、清甜、通透的感觉。原本有人让我用巴洛克，你觉得合适吗？给我一个更合适的方向和提示词。
+```
+
+---
+
+## 4. intent-compiler · 需求编译器
+
+### 它做什么
+
+在动手前，把日常口语快速编译成一个能执行的任务：**要办成什么、什么不能搞错、缺什么、怎样算完成**。目标不是让用户走一套流程，而是少误解、少返工、少打扰。
+
+- 明确的请求：内部快速预检，**直接回答或办理**，不展示分析。
+- 常见小缺口：先给合理默认的可用版本，说明关键假设，不把选择题丢回给用户。
+- 真有歧义：最多问 1–2 个如果答错就会白做的问题，给选项和推荐。
+- 花钱、删除、发布、对外承诺、隐私、医疗/法律/投资等高风险操作：先说明并等确认。
+- 20 个需求方法只是工具箱：每次最多用 2–3 个，默认不向用户报术语；只有复杂任务才读 `references/toolbox.md`。
+
+### 怎么触发
+
+1. **手动点名（安装后立即可用）**：
+
+   ```text
+   用需求编译器：……
+   ```
+
+   还可以说“先帮我理清需求，别急着做”“只帮我优化提示词，不执行”“先跟我讨论，不要动手”“你理解偏了，我真正要的是……”。
+
+2. **每条请求自动预检（需要一条 AGENTS.md 规则）**：DSH 的 skill 本身不会监听消息。把 [`intent-compiler/README.md`](intent-compiler/README.md) 里“DSH 自动触发”那段规则复制到你的工作区 `AGENTS.md`。之后：
+   - 简单明确的请求：内部过一遍，直接办，不读取全文；
+   - 含糊、矛盾、多步骤、返工代价大：自动按需加载 `intent-compiler`；
+   - 纯寒暄：正常回应，不套流程。
+
+   换工作区或换客户端时，重新加那几行即可。
+
+### 文件导航
+
+| 文件 | 什么时候读 |
+|---|---|
+| [`SKILL.md`](intent-compiler/SKILL.md) | 入口：内部预检、推进档位、六条铁律、输出模式。 |
+| [`README.md`](intent-compiler/README.md) | 触发方式、行为对照、例子、自动触发规则、安装。 |
+| [`references/toolbox.md`](intent-compiler/references/toolbox.md) | 20 个方法及对应场景；需要选方法时读，不逐条扫。 |
+| [`QA.md`](intent-compiler/QA.md) | 静态检查与 4 条盲测记录。 |
+
+### 直接这样说
+
+```text
+用需求编译器：我明天请朋友来家里喝酒，想买点酒，预算 100 以内，不要太甜的，你帮我选。
+```
+
+```text
+用需求编译器，只帮我改提示词，不执行：帮我写个卖酒的文案。
+```
+
+---
+
 ## 安装
 
 DSH 从用户目录下的 `.dsh/skills/` 发现 skill。把各自文件夹复制进去即可，**文件夹名保持与 SKILL.md 的 name 一致**。
@@ -136,16 +244,20 @@ Windows PowerShell（在仓库根目录）：
 New-Item -ItemType Directory -Force "$HOME\.dsh\skills" | Out-Null
 Copy-Item -Recurse -Force ".\animation-12-principles" "$HOME\.dsh\skills\"
 Copy-Item -Recurse -Force ".\blender-cycles-preflight" "$HOME\.dsh\skills\"
+Copy-Item -Recurse -Force ".\art-style-director" "$HOME\.dsh\skills\"
+Copy-Item -Recurse -Force ".\intent-compiler" "$HOME\.dsh\skills\"
 ```
 
 macOS / Linux：
 
 ```bash
 mkdir -p ~/.dsh/skills
-cp -R animation-12-principles blender-cycles-preflight ~/.dsh/skills/
+cp -R animation-12-principles blender-cycles-preflight art-style-director intent-compiler ~/.dsh/skills/
 ```
 
 安装后在 DSH 的可用技能目录刷新确认即可。也可以不安装，直接把对应的 Markdown 当提示词资料阅读。
+
+如果希望 `intent-compiler` 对**每条请求自动预检**，还需要把它的 README 中“DSH 自动触发”的规则复制到工作区 `AGENTS.md`。只安装 skill 时，仍可用“用需求编译器：……”手动触发。
 
 ## 仓库结构
 
@@ -163,24 +275,50 @@ deepseek-skills/
 │       ├── ai-shot.md
 │       ├── book-oral.md
 │       └── cocktail.md
-└── blender-cycles-preflight/
+├── blender-cycles-preflight/
+│   ├── SKILL.md
+│   ├── references/
+│   │   ├── audit-and-color.md
+│   │   ├── efficiency.md
+│   │   └── passes-compositor.md
+│   └── templates/
+│       └── preflight-report.md
+├── art-style-director/
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── LICENSE.md
+│   ├── assets/                 # 50 张开放许可参考图（JPEG）
+│   └── references/
+│       ├── style-index.md
+│       ├── style-cards/        # 25 张风格卡
+│       ├── prompt-playbook.md
+│       ├── sources.md
+│       └── QA.md
+└── intent-compiler/
     ├── SKILL.md
-    ├── references/
-    │   ├── audit-and-color.md
-    │   ├── efficiency.md
-    │   └── passes-compositor.md
-    └── templates/
-        └── preflight-report.md
+    ├── README.md
+    ├── LICENSE.md
+    ├── QA.md
+    └── references/
+        └── toolbox.md
 ```
 
-## 两个 skill 怎么配合
+## 四个 skill 怎么配合
 
-1. **生成前**：用 `animation-12-principles` 确定动作、镜头、提示词和验收点，减少“动起来不像真的”的翻车。
-2. **Blender 出图时**：建模/试形先轻量预览；要正式出图或出片时再用 `blender-cycles-preflight` 审计、A/B、估算并停下等你确认。
-3. 技能按任务分别加载，不存在强依赖，可以单独安装。
+不用每个任务都全跑一遍，多数时候 1 个或 2 个就够：
+
+1. **话没说清、容易理解偏**：先用 `intent-compiler` 内部理清目标、硬约束和缺口，再决定办不办、问不问。
+2. **画面该长什么样**：用 `art-style-director` 选主推与备选风格，得到视觉指纹、提示词和验收点。
+3. **画面怎么动**：用 `animation-12-principles` 把动作、镜头、提示词和 P0 验收定下来。
+4. **Blender 正式出图/出片**：建模/试形走轻量预览；正式输出前用 `blender-cycles-preflight` 做完整审计、A/B、耗时/存储估算，经你明确确认再启动最终渲染。
+
+四个 skill 都是独立文件夹，不存在强依赖，可以单独安装。
 
 ## 说明
 
 - 内容以仓库内 `SKILL.md` 为入口；改版时只需编辑对应文件夹，DSH 重新加载即可。
-- 本仓库是这两套 skill 的公开分发版；不包含生成出的图片、视频、网页工程或第三方软件。
+- 本仓库是这四套 skill 的公开分发版；不包含生成出的图片、视频、网页工程或第三方软件。
+- `art-style-director`、`intent-compiler` 的原创文档许可见各自目录的 `LICENSE.md` / `README.md`；`art-style-director` 的参考图仍遵循原始 CC0 / Pexels 许可，逐张列在 `references/sources.md`，不能把馆藏图伪称自己的原创作品或移除来源。
+- `art-style-director` 的 25 张卡是 v0.1 **高频风格主库**，不是艺术史全集；画家/技法/更细分风格留待后续扩展。
+- Agent 客户端对 skill 的自动发现、工具权限和文件访问能力不同；不具备本地文件/命令执行时，`blender-cycles-preflight` 只能给方案，不能真的试渲或读 `.blend`。
 - 如发现某条参数在你的 Blender 版本、显卡或素材上不适用，以实测结果为准，并把复测记录补进预检报告。
