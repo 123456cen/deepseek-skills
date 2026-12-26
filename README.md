@@ -1,7 +1,8 @@
-# DeepSeek Skills · 把想法做成成品的中文技能包
+# DeepSeek Skills · 把想法做成成品的中文技能与 Agent 包
 
-四个给 DeepSeek Harness（DSH）用的中文 skill；也适用于任何支持 `SKILL.md` 的 Agent 工具。它们按任务独立加载，不互相依赖。
+四个给 DeepSeek Harness（DSH）用的中文 skill（也适用于任何支持 `SKILL.md` 的 Agent 工具），外加一个独立的 DSH Agent 预设 **[学习陪练](learning-companion-agent/README.md)**。四个 skill 按任务独立加载、不互相依赖；学习陪练有自己的工作方法、工具与长期学习空间。
 
+> 2026-12-26 更新：新增 **学习陪练 Agent**——不是课程表生成器，而是陪你守住一条主线、真做出结果并验收的长期学习 Agent。
 > 2026-12-25 更新：新增 **艺术风格导演** 与 **需求编译器**；原有 **动画十二法则**、**Blender Cycles 预检** 保留。
 
 ## 30 秒选对
@@ -12,10 +13,11 @@
 | 用 Blender / Cycles 正式出图或出片，但怕盲目渲染烧时间 | [`blender-cycles-preflight`](blender-cycles-preflight/SKILL.md) | 两档流程、优化前后 A/B、通道与可回退合成、耗时/存储估算；你确认才渲 |
 | 有画面、产品、文案或照片的想法，但不知道叫什么风格 | [`art-style-director`](art-style-director/SKILL.md) | 主推风格 + 备选 + 可直接用的英文生图提示词 + 参考图与验收 |
 | 话没说完、满嘴口语，怕 AI 理解偏、反复追问 | [`intent-compiler`](intent-compiler/SKILL.md) | 内部先理清真实目的与硬约束；能直接办就直接办，最多问 1–2 个关键问题 |
+| 想长期学会一件事：有人陪你定一条主线、真的做出来、按证据复盘，而不是再收一份课表 | [`learning-companion-agent`](learning-companion-agent/README.md) | 独立 DSH Agent 预设：一条主线、X/Y/Z 地图、真实验收、本地学习空间、可查证的行业备课 |
 
-**四个 skill 都是独立文件夹，可以只装一个。**
+**四个 skill 都是独立文件夹，可以只装一个；学习陪练是 Agent 预设，安装方式不同，见下文。**
 
-![style](https://img.shields.io/badge/skills-4-2563eb) ![语言](https://img.shields.io/badge/中文-SKILL.md-0f766e) ![格式](https://img.shields.io/badge/格式-Markdown%20%2B%20参考图-475569)
+![style](https://img.shields.io/badge/skills-4%20%2B%20agent-1-2563eb) ![语言](https://img.shields.io/badge/中文-SKILL.md-0f766e) ![格式](https://img.shields.io/badge/格式-Markdown%20%2B%20参考图-475569)
 
 ---
 
@@ -234,7 +236,38 @@
 
 ---
 
+## 5. learning-companion-agent · 学习陪练（Agent 预设）
+
+### 它是什么
+
+不是一段角色提示词，也不是普通 skill。它是一个已经装好自己工作方式、工具组和长期记忆目录的 **DSH Agent 预设**：你换一个会话，它仍能接着上次的地图、尝试和证据往下走。
+
+它只盯三件事：**你要去哪、现在卡在哪、下一步怎样才做得动。** 第一次来就先接住你的真实情况，不丢大而全的课表；守住一条主线，把目标写清成可验收的小 X 和必须跨的 Z，先试一个今天做得动的小步。到点按事先标准说「到了 / 没到 / 证据不够」，而不是只夸你努力。经你同意，才在工作区 `.learning-space/<方向名>/` 写画像、地图、证据和复盘；可看、可改、可删。没有后台定时，也不会自动全天学习。
+
+### 直接这样说
+
+```text
+我想把 ____ 学到能 ____，但总卡在 ____。别先给我大计划，先帮我定一条主线，带我走一小步。
+```
+
+### 安装（和 skill 不一样）
+
+学习陪练是 **本地插件 bundle**，不要把它复制到 `.dsh/skills/`。最短路径：
+
+1. 克隆或下载本仓库，保留 `learning-companion-agent/bundle/` 目录完整；
+2. 在仓库根目录运行 `node learning-companion-agent/bundle/build-preset.mjs`（需要 Node.js 18+；这一步会把方法库和模板的本机路径写进生成的预设文件）；
+3. 打开 DSH → **Plugins / 插件** → **Add plugin / 添加插件** → 选中 `learning-companion-agent/bundle` 文件夹，确认「学习陪练」已启用；
+4. **新建会话**，在预设里选「学习陪练」，直接说你的第一条主线。
+
+为什么做成 Agent：它有自己的一整套预设、工具和文件记忆，不只是教你怎么做的一张清单；它做事的方式会跨会话保留在你的学习空间里。完整的第一次对话示例、隐私边界、常见问题、怎么改成更适合自己的私人版，见 **[`learning-companion-agent/README.md`](learning-companion-agent/README.md)**。
+
+---
+
 ## 安装
+
+四条 skill 和学习陪练 Agent 分开安装。
+
+### 四个 skill
 
 DSH 从用户目录下的 `.dsh/skills/` 发现 skill。把各自文件夹复制进去即可，**文件夹名保持与 SKILL.md 的 name 一致**。
 
@@ -258,6 +291,10 @@ cp -R animation-12-principles blender-cycles-preflight art-style-director intent
 安装后在 DSH 的可用技能目录刷新确认即可。也可以不安装，直接把对应的 Markdown 当提示词资料阅读。
 
 如果希望 `intent-compiler` 对**每条请求自动预检**，还需要把它的 README 中“DSH 自动触发”的规则复制到工作区 `AGENTS.md`。只安装 skill 时，仍可用“用需求编译器：……”手动触发。
+
+### 学习陪练 Agent
+
+它不走 `.dsh/skills/`。按上文「[学习陪练：安装](learning-companion-agent/README.md#安装)」的三步操作：先运行 `node learning-companion-agent/bundle/build-preset.mjs` 生成属于你本机的 `cordis.patch.yml`，再到 DSH 的 Plugins 页添加 `learning-companion-agent/bundle` 文件夹。
 
 ## 仓库结构
 
@@ -294,13 +331,26 @@ deepseek-skills/
 │       ├── prompt-playbook.md
 │       ├── sources.md
 │       └── QA.md
-└── intent-compiler/
-    ├── SKILL.md
-    ├── README.md
-    ├── LICENSE.md
-    ├── QA.md
-    └── references/
-        └── toolbox.md
+├── intent-compiler/
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── LICENSE.md
+│   ├── QA.md
+│   └── references/
+│       └── toolbox.md
+└── learning-companion-agent/
+    ├── README.md                  # 安装、使用示例、隐私、FAQ
+    └── bundle/                    # 安装时选这个文件夹
+        ├── package.json
+        ├── prompt.md              # Agent 主规则，可改
+        ├── build-preset.mjs       # 生成本机路径的 cordis.patch.yml
+        ├── index.js / icon.svg
+        ├── docs/
+        │   ├── playbooks.md       # 方法库 A–I
+        │   ├── DETAIL.md
+        │   └── DETAIL.en.md
+        ├── locale/
+        └── templates/             # 学习空间空白模板
 ```
 
 ## 四个 skill 怎么配合
@@ -316,8 +366,8 @@ deepseek-skills/
 
 ## 说明
 
-- 内容以仓库内 `SKILL.md` 为入口；改版时只需编辑对应文件夹，DSH 重新加载即可。
-- 本仓库是这四套 skill 的公开分发版；不包含生成出的图片、视频、网页工程或第三方软件。
+- 四个 skill 以各自的 `SKILL.md` 为入口，改版时编辑对应文件夹，DSH 重新加载即可；学习陪练以 `learning-companion-agent/README.md` 和 `bundle/prompt.md` 为入口，改完要重新运行 `bundle/build-preset.mjs`。
+- 本仓库是四个 skill 与学习陪练 Agent 预设的公开分发版；**不包含**作者的个人档案、个人学习记录，也不含生成出的图片、视频、网页工程或第三方软件。学习陪练的公开版是通用版本，`.learning-space/` 只在使用者本机生成，不会被提交。
 - `art-style-director`、`intent-compiler` 的原创文档许可见各自目录的 `LICENSE.md` / `README.md`；`art-style-director` 的参考图仍遵循原始 CC0 / Pexels 许可，逐张列在 `references/sources.md`，不能把馆藏图伪称自己的原创作品或移除来源。
 - `art-style-director` 的 25 张卡是 v0.1 **高频风格主库**，不是艺术史全集；画家/技法/更细分风格留待后续扩展。
 - Agent 客户端对 skill 的自动发现、工具权限和文件访问能力不同；不具备本地文件/命令执行时，`blender-cycles-preflight` 只能给方案，不能真的试渲或读 `.blend`。

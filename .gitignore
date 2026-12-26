@@ -1,0 +1,9 @@
+# Personal learning spaces created locally (never publish these)
+.learning-space/
+
+# Generated from prompt.md with this machine's absolute bundle path
+learning-companion-agent/bundle/cordis.patch.yml
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,3 @@
+# Keep personal learning notes out of accidental git commits.
+*
+!.gitignore
