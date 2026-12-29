@@ -1,4 +1,6 @@
-# 学习陪练 Agent
+# 小练 Xiaolian · 学习陪练 Agent
+
+> **认名字**：中文名 **小练**，英文署名 **Xiaolian**；仓库目录 `learning-companion-agent`；在 DSH 的预设列表里显示为「**小练 · 学习陪练**」。
 
 **一条主线，一个空间：陪你破 Y、跨 Z、真拿到 X。**
 
