@@ -1,11 +1,31 @@
 // Regenerates cordis.patch.yml from prompt.md. Run: node build-preset.mjs
 // {{BUNDLE_DIR}} is replaced with this bundle's local absolute path, so the
 // generated preset can find its method library and templates after cloning.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
+
+const required = [
+  'prompt.md',
+  'docs/playbooks.md',
+  'templates/.gitignore',
+  'templates/README.md',
+  'templates/profile.md',
+  'templates/map.md',
+  'templates/evidence-log.md',
+  'templates/reviews.md',
+  'templates/domain-notes.md',
+];
+const missing = required.filter((rel) => !existsSync(join(here, rel)));
+if (missing.length) {
+  console.error('✗ Learning Companion bundle is incomplete. Missing:');
+  for (const rel of missing) console.error(`  - ${rel}`);
+  console.error('  Clone or download the complete learning-companion-agent folder, then run this script again.');
+  process.exit(1);
+}
+
 const bundleDir = here.replaceAll('\\', '/');
 const prompt = readFileSync(join(here, 'prompt.md'), 'utf8')
   .replace(/\r\n/g, '\n')
@@ -63,6 +83,7 @@ ${prefix}
 `;
 
 writeFileSync(join(here, 'cordis.patch.yml'), yaml, 'utf8');
+console.log('✓ Checked prompt, method library, and 6 blank learning-space templates.');
 console.log('✓ Wrote cordis.patch.yml with this bundle\'s local paths.');
 console.log(`  Bundle folder: ${here}`);
 console.log('  Next: DSH → Plugins → Add plugin → select the folder above.');

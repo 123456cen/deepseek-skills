@@ -244,6 +244,8 @@
 
 它只盯三件事：**你要去哪、现在卡在哪、下一步怎样才做得动。** 第一次来就先接住你的真实情况，不丢大而全的课表；守住一条主线，把目标写清成可验收的小 X 和必须跨的 Z，先试一个今天做得动的小步。到点按事先标准说「到了 / 没到 / 证据不够」，而不是只夸你努力。经你同意，才在工作区 `.learning-space/<方向名>/` 写画像、地图、证据和复盘；可看、可改、可删。没有后台定时，也不会自动全天学习。
 
+公开版只带六份空白模板和通用方法库，不含作者或任何人的学习档案；新用户的学习空间从零开始，只会在对话里问清、经你同意后，按你确认的内容逐步填写。
+
 ### 直接这样说
 
 ```text
@@ -294,7 +296,7 @@ cp -R animation-12-principles blender-cycles-preflight art-style-director intent
 
 ### 学习陪练 Agent
 
-它不走 `.dsh/skills/`。按上文「[学习陪练：安装](learning-companion-agent/README.md#安装)」的三步操作：先运行 `node learning-companion-agent/bundle/build-preset.mjs` 生成属于你本机的 `cordis.patch.yml`，再到 DSH 的 Plugins 页添加 `learning-companion-agent/bundle` 文件夹。
+它不走 `.dsh/skills/`。按上文「[学习陪练：安装](learning-companion-agent/README.md#安装)」的步骤操作：先运行 `node learning-companion-agent/bundle/build-preset.mjs` 生成属于你本机的 `cordis.patch.yml`，再到 DSH 的 Plugins 页添加 `learning-companion-agent/bundle` 文件夹。
 
 ## 仓库结构
 
@@ -340,6 +342,7 @@ deepseek-skills/
 │       └── toolbox.md
 └── learning-companion-agent/
     ├── README.md                  # 安装、使用示例、隐私、FAQ
+    ├── LICENSE.md                 # 公开分发与使用边界（非开源许可）
     └── bundle/                    # 安装时选这个文件夹
         ├── package.json
         ├── prompt.md              # Agent 主规则，可改
@@ -367,8 +370,8 @@ deepseek-skills/
 ## 说明
 
 - 四个 skill 以各自的 `SKILL.md` 为入口，改版时编辑对应文件夹，DSH 重新加载即可；学习陪练以 `learning-companion-agent/README.md` 和 `bundle/prompt.md` 为入口，改完要重新运行 `bundle/build-preset.mjs`。
-- 本仓库是四个 skill 与学习陪练 Agent 预设的公开分发版；**不包含**作者的个人档案、个人学习记录，也不含生成出的图片、视频、网页工程或第三方软件。学习陪练的公开版是通用版本，`.learning-space/` 只在使用者本机生成，不会被提交。
-- `art-style-director`、`intent-compiler` 的原创文档许可见各自目录的 `LICENSE.md` / `README.md`；`art-style-director` 的参考图仍遵循原始 CC0 / Pexels 许可，逐张列在 `references/sources.md`，不能把馆藏图伪称自己的原创作品或移除来源。
+- 本仓库是四个 skill 与学习陪练 Agent 预设的公开分发版（公开可读可用，**不是开源许可**）；**不包含**作者或任何人的个人档案、个人学习记录，也不含生成出的图片、视频、网页工程或第三方软件。学习陪练的公开版只带空白模板，`.learning-space/` 只在使用者本机生成，不会被提交。
+- `art-style-director`、`intent-compiler` 和学习陪练 Agent 的原创文档许可见各自目录的 `LICENSE.md` / `README.md`；学习陪练 Agent 的边界见 [`learning-companion-agent/LICENSE.md`](learning-companion-agent/LICENSE.md)（公开可安装自用，未授予转售、再分发或再次许可）。`art-style-director` 的参考图仍遵循原始 CC0 / Pexels 许可，逐张列在 `references/sources.md`，不能把馆藏图伪称自己的原创作品或移除来源。
 - `art-style-director` 的 25 张卡是 v0.1 **高频风格主库**，不是艺术史全集；画家/技法/更细分风格留待后续扩展。
 - Agent 客户端对 skill 的自动发现、工具权限和文件访问能力不同；不具备本地文件/命令执行时，`blender-cycles-preflight` 只能给方案，不能真的试渲或读 `.blend`。
 - 如发现某条参数在你的 Blender 版本、显卡或素材上不适用，以实测结果为准，并把复测记录补进预检报告。

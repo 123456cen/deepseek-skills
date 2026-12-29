@@ -1,3 +1,9 @@
-# Keep personal learning notes out of accidental git commits.
-*
-!.gitignore
+# This folder is both the repository's blank templates and the folder copied
+# into a personal learning space. In a personal space, keep these notes out of
+# git; in this repository the blank templates are already tracked.
+README.md
+profile.md
+map.md
+evidence-log.md
+reviews.md
+domain-notes.md

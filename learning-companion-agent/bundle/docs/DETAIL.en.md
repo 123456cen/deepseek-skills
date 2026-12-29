@@ -1,6 +1,6 @@
 # Learning Companion · Agent Preset
 
-An independent DSH Agent preset rather than a role-playing paragraph attached to a generic assistant. It has its own working method, private-space templates, and practical boundaries. The public preset ships with no personal profile; it uses only what you share for the current learning line.
+An independent DSH Agent preset rather than a role-playing paragraph attached to a generic assistant. It has its own working method, private-space templates, and practical boundaries. The public preset ships with six blank templates and no one's personal profile or learning record; it uses only what you share for the current learning line and agree to record.
 
 ## How it works
 
