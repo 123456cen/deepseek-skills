@@ -1,8 +1,8 @@
 # DeepSeek Skills · 把想法做成成品的中文技能与 Agent 包
 
-四个给 DeepSeek Harness（DSH）用的中文 skill（也适用于任何支持 `SKILL.md` 的 Agent 工具），外加一个独立的 DSH Agent 预设 **[学习陪练](learning-companion-agent/README.md)**。四个 skill 按任务独立加载、不互相依赖；学习陪练有自己的工作方法、工具与长期学习空间。
+四个给 DeepSeek Harness（DSH）用的中文 skill（也适用于任何支持 `SKILL.md` 的 Agent 工具），外加一个独立的 DSH Agent 预设 **[小练 Xiaolian · 学习陪练](learning-companion-agent/README.md)**。四个 skill 按任务独立加载、不互相依赖；学习陪练有自己的工作方法、工具与长期学习空间。
 
-> 2026-12-26 更新：新增 **学习陪练 Agent**——不是课程表生成器，而是陪你守住一条主线、真做出结果并验收的长期学习 Agent。
+> 2026-12-26 更新：新增 **小练 Xiaolian · 学习陪练 Agent**——不是课程表生成器，而是陪你守住一条主线、真做出结果并验收的长期学习 Agent。
 > 2026-12-25 更新：新增 **艺术风格导演** 与 **需求编译器**；原有 **动画十二法则**、**Blender Cycles 预检** 保留。
 
 ## 30 秒选对
@@ -236,7 +236,9 @@
 
 ---
 
-## 5. learning-companion-agent · 学习陪练（Agent 预设）
+## 5. 小练 Xiaolian · learning-companion-agent · 学习陪练（Agent 预设）
+
+> **认名字**：这个 Agent 叫 **小练**（英文署名 **Xiaolian**）。仓库目录是 `learning-companion-agent`；在 DSH 的预设列表里显示为「**小练 · 学习陪练**」。
 
 ### 它是什么
 
